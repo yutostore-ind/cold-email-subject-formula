@@ -22,6 +22,12 @@ function validate(text: string): void {
   if (words > MAX_ENTRY_WORDS) {
     throw new Error(`entry must be under 40 words, got ${words}`);
   }
+  if (/[\r\n]/.test(text)) {
+    throw new Error("entry must be a single line");
+  }
+  if (!text.startsWith("Formula:") || !text.includes(" Example:")) {
+    throw new Error("entry must give the formula first, then one filled example");
+  }
 }
 
 validate(entry);
